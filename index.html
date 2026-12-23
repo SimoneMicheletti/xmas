@@ -232,7 +232,8 @@ const PRANZI = {
 
 // Orari con fuso italiano esplicito: non dipendono dalle impostazioni del telefono.
 const INIZIO25 = Date.parse('2026-12-25T00:00+01:00'), INIZIO26 = Date.parse('2026-12-26T05:00+01:00'), FINE = Date.parse('2026-12-27T05:00+01:00');
-const giornoA = t => t >= INIZIO25 && t < INIZIO26 ? 25 : t >= INIZIO26 && t < FINE ? 26 : 0;
+// Il menù di Natale si vede già prima del 25; il voto invece si apre il 25.
+const giornoA = t => t < INIZIO26 ? 25 : t < FINE ? 26 : 0;
 
 const $ = id => document.getElementById(id);
 const num = n => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
@@ -244,7 +245,7 @@ const prova = { giorno: 25, dopo17: false, votato: {}, voti: {
   25: [[9,8,9,7],[10,8,8,10],[8,9,9,8],[9,7,8,9]],
   26: [[8,8,9,9],[9,9,8,10]],
 }};
-const votoAttivo = PROVA || !!DB.url;
+const votoAttivo = () => PROVA || (!!DB.url && Date.now() >= INIZIO25);
 // Codice casuale di questo telefono: serve solo a non farlo votare due volte.
 const telefono = (() => {
   const nuovo = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
@@ -299,7 +300,6 @@ function mostra() {
     : `<section class="pausa">${colmo}<div class="dentro"><div class="figura">${cibo('sorbetto')}</div><h2>${t}</h2></div>${gronda}</section>`).join('');
   $('grazie').innerHTML = `${filo()}<div class="figura foto">${ramoAbete(1)}${ramoAbete(2)}<img src="cuoche.jpg" width="900" height="675" alt="Annamaria e Simonetta in cucina con cappello da cuoca e panettone"></div><h2>Special thanks</h2><p>ad <strong>Annamaria e Simonetta Cerea</strong></p>`;
   document.querySelectorAll('.figura').forEach(x => comparse.observe(x));
-  $('azioni').hidden = $('risultati').hidden = !votoAttivo;
   stato = null;
   segnaVotato();
   campi();
@@ -322,7 +322,8 @@ function apri() {
 }
 
 async function aggiorna() {
-  if (!votoAttivo || !giorno) return;
+  $('azioni').hidden = $('risultati').hidden = !votoAttivo();
+  if (!votoAttivo() || !giorno) return;
   const g = giorno;
   try {
     const s = await leggi();
