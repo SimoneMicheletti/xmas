@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>404</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Mountains+of+Christmas:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--giallo:#ffc83d;--scuro:#4a0716;--fondo:#b80f2e;--carta:#ffe6e3;--tenue:#f6c5c2;--ghiaccio:#fff7f6;--sala1:#8c0f27;--sala2:#5f0a1d;--cielo1:#3d0514;--cielo2:#8f1029;--cielo3:#e0606a;--colle1:#c74a58;--colle2:#eba3a6;--bosco:#7d1a2c}
+:root[data-giorno="26"]{--scuro:#12304d;--fondo:#2f6293;--carta:#e4eff8;--tenue:#bdd5e8;--ghiaccio:#f8fcff;--sala1:#1d4a74;--sala2:#102d4c;--cielo1:#0b1f3b;--cielo2:#27527e;--cielo3:#8db6d6;--colle1:#6d9abf;--colle2:#b4d0e4;--bosco:#2b5378}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#222;font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+:root[data-giorno] body{background:var(--fondo);color:var(--scuro)}
+h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--scuro);outline-offset:2px}
+
+#assente{min-height:100svh;display:grid;place-content:center;text-align:center;gap:6px;font-family:system-ui,sans-serif;font-size:16px;color:#555}
+#assente h1{font:300 64px/1.1 system-ui,sans-serif;color:#222}
+
+#pranzo{max-width:430px;margin:auto;position:relative}
+
+/* Apertura: scena a tutto schermo, poi l'inquadratura si allarga e la neve a terra diventa il menù */
+#apertura{--l:min(100vw,430px);height:calc(var(--l)*1.33);position:relative;overflow:clip;color:#fff;text-align:center;background:linear-gradient(var(--cielo1),var(--cielo2) 55%,var(--cielo3));transition:height 1s cubic-bezier(.6,0,.2,1)}
+#apertura.intro{height:100svh}
+.testo{position:relative;padding-top:calc(var(--l)*.05);text-shadow:0 2px 14px var(--cielo1)}
+.intro .testo{padding-top:9svh}
+.testo{transition:padding 1s cubic-bezier(.6,0,.2,1)}
+#apertura h1{font-size:calc(var(--l)*.18)}
+[data-giorno="26"] #apertura h1{font-size:calc(var(--l)*.158)}
+#apertura p{font-size:20px;font-weight:500;margin-top:4px}
+#scena{position:absolute;bottom:-1px;left:50%;width:calc(var(--l)*1.4103);margin-left:calc(var(--l)*-.70515);aspect-ratio:550/680;transform:scale(.75);transform-origin:50% 100%;transition:transform 1s cubic-bezier(.6,0,.2,1);will-change:transform}
+.intro #scena{transform:none}
+#scena svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#fumetto{opacity:0;transform:scale(.1);transform-origin:412px 402px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s;pointer-events:none}
+#fumetto.aperto{opacity:1;transform:none}
+#fumetto text{font:800 28px "Alegreya Sans",system-ui,sans-serif;fill:#3b1d1a}
+#casetta{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#neve{position:absolute;top:0;left:0;width:100%;height:100svh;pointer-events:none}
+[data-giorno="25"] .solo26,[data-giorno="26"] .solo25{display:none}
+[data-giorno="26"] .sano{opacity:0}
+.luce{animation:brilla 2.8s calc(var(--i)*-.7s) ease-in-out infinite}
+.intro .ramo{transform-box:fill-box;transform-origin:50% 100%;animation:cresce .55s calc(.15s + var(--i)*.11s) cubic-bezier(.3,1.5,.5,1) both}
+.intro .addobbo{transform-box:fill-box;transform-origin:50% 0;animation:spunta .4s calc(1s + var(--i)*.035s) cubic-bezier(.3,1.9,.5,1) both}
+.intro #luci{animation:appare .5s 1.6s both}
+.intro .stella{transform-box:fill-box;transform-origin:center;animation:stella .7s 1.3s cubic-bezier(.3,1.7,.5,1) both}
+.intro .pacco{animation:cade .5s 1.5s cubic-bezier(.3,1.3,.5,1) both}
+.intro .cesto{animation:cade .55s 1.2s cubic-bezier(.3,1.3,.5,1) both}
+.intro .cupola{transform-box:fill-box;transform-origin:50% 100%;animation:lievita 1.2s 1.65s cubic-bezier(.3,1.45,.5,1) both}
+.intro .ombra{animation:appare .4s 1.6s both}
+.intro .candito{transform-box:fill-box;transform-origin:center;animation:spunta .3s calc(2.5s + var(--i)*.04s) cubic-bezier(.3,1.9,.5,1) both}
+.intro .zucchero{animation:appare .6s 2.9s both}
+.intro .testo{animation:appare .7s 2.4s both}
+[data-giorno="26"] .intro .sano{animation:sparisce .01s 3.75s both}
+.intro .tagliato{animation:appare .01s 3.75s both}
+.intro .piatto{animation:appare .4s 3.2s both}
+.intro .fetta{animation:fetta .8s 3.75s cubic-bezier(.4,0,.2,1) both}
+@keyframes brilla{50%{opacity:.35}}
+@keyframes cresce{from{transform:scale(.1,0)}}
+@keyframes stella{from{transform:scale(0) rotate(-160deg)}}
+@keyframes cade{from{transform:translateY(-1100px)}}
+@keyframes lievita{from{transform:scale(.84,0)}}
+@keyframes spunta{from{transform:scale(0)}}
+@keyframes appare{from{opacity:0}}
+@keyframes sparisce{from{opacity:1}}
+@keyframes fetta{0%{opacity:0;transform:translate(-118px,-22px)}12%{opacity:1}55%{transform:translate(-50px,-46px) rotate(6deg)}}
+
+/* Sotto la neve si entra in casa: sala calda, luci, una figura per portata */
+#menu{position:relative;overflow:clip;margin-top:-3px;padding:0 24px 130px;text-align:center;color:#fff;background:linear-gradient(var(--carta) 8px,#0000 0) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='78' stroke='%23fff' stroke-opacity='.075' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M20 9v22M10.500 14.500l19 11M29.500 14.500l-19 11M17 11l3 3 3-3M17 29l3-3 3 3M59 48v22M49.500 53.500l19 11M68.500 53.500l-19 11M56 50l3 3 3-3M56 68l3-3 3 3' fill='none'/%3E%3C/svg%3E"),linear-gradient(var(--sala1),var(--sala2) 60%,var(--sala1))}
+.gronda{display:block;width:calc(100% + 48px);margin:-1px -24px 0;height:auto}
+#menu section{position:relative;padding:14px 0 34px}
+#menu h2{font-size:50px;color:var(--giallo);margin:6px 0 10px}
+ul{list-style:none;margin:0;padding:0}
+#menu li{font-size:22px;line-height:1.25;font-weight:500;padding:8px 0;text-wrap:balance}
+#menu small{display:block;font-size:17px;font-weight:400;color:var(--tenue);margin-top:2px}
+.filo{display:block;width:calc(100% + 48px);margin:0 -24px;height:auto;overflow:visible}
+.filo .luce{animation-name:lampada}
+@keyframes lampada{50%{opacity:.6}}
+.figura{position:relative;height:138px;margin:6px -24px 0}
+.figura>svg{position:absolute;overflow:visible}
+.figura .cibo{width:184px;height:138px;left:calc(50% - 92px);top:0}
+.figura .abete{width:112px;height:112px;left:-8px;top:0}
+.figura .abete+.abete{left:auto;right:-8px;transform:scaleX(-1)}
+.figura .cibo,.figura .abete g{opacity:0}
+.vista .cibo{animation:arriva .6s cubic-bezier(.3,1.5,.5,1) forwards}
+.vista .abete g{opacity:1;transform-origin:0 20px;animation:dondola .9s cubic-bezier(.3,1.4,.5,1)}
+.vapore path{animation:vapore 3.2s calc(var(--i)*-1.05s) ease-in-out infinite}
+.bolla{animation:bolla 2.2s calc(var(--i)*-.37s) linear infinite}
+.scintilla{transform-box:fill-box;transform-origin:center;animation:scintilla 2.2s ease-in-out infinite}
+@keyframes arriva{from{opacity:0;transform:translateY(26px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes dondola{from{transform:translateX(-90px) rotate(-22deg)}}
+@keyframes vapore{0%{opacity:0;transform:translateY(8px)}45%{opacity:.75}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes bolla{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes scintilla{50%{transform:scale(.45) rotate(45deg)}}
+
+#menu .pausa{margin:0 -24px;padding:0;color:var(--scuro)}
+.pausa .dentro{background:var(--carta);padding:4px 24px 14px}
+#menu .pausa h2{color:var(--fondo);margin:16px 0 0}
+.pausa .gronda{width:100%;margin:-1px 0 0}
+.pausa .colmo{display:block;width:100%;height:auto;margin-bottom:-1px}
+
+#grazie p{font-size:20px}
+#grazie strong{display:block;font-size:26px;line-height:1.25;margin-top:4px}
+.foto{height:auto;padding:30px 0 22px}
+.foto img{position:relative;display:block;width:76%;height:auto;margin:auto;border:9px solid #fff;border-bottom-width:30px;box-shadow:0 10px 26px #0007;transform:rotate(-3deg);opacity:0}
+.vista img{animation:posa .7s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes posa{from{opacity:0;transform:translateY(40px) rotate(9deg) scale(.8)}to{opacity:1;transform:rotate(-3deg)}}
+#risultati{scroll-margin-top:12px}
+#risultati>p{font-size:20px;text-wrap:balance}
+.esito{margin-top:14px;text-align:left}
+.esito header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.esito h3{font-size:32px}
+.esito strong{font-size:38px;font-weight:800;line-height:1;color:var(--giallo)}
+.barra{display:grid;grid-template-columns:84px 1fr 38px;gap:10px;align-items:center;margin-top:12px}
+.barra i{height:16px;background:#ffffff2e;border-radius:8px;overflow:hidden}
+.barra i::after{content:"";display:block;height:100%;width:var(--w);background:var(--giallo);border-radius:8px}
+.barra b{text-align:right}
+
+#azioni{position:fixed;z-index:2;left:0;right:0;bottom:0;max-width:430px;margin:auto;padding:26px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(#0000,var(--sala1) 30%);transition:transform .5s}
+.intro~#azioni{transform:translateY(110%)}
+.pieno,.vuoto{flex:1;border-radius:26px;font-weight:800;font-size:19px;padding:0 18px}
+.pieno{background:var(--giallo);color:#2b1a00}
+.pieno:disabled{background:var(--tenue);color:var(--scuro);cursor:default}
+.vuoto{background:var(--sala1);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#menu :focus-visible,#azioni :focus-visible{outline-color:#fff}
+
+dialog{border:0;padding:0;margin:auto;width:100%;max-width:430px;height:100dvh;max-height:none;background:var(--carta);color:var(--scuro)}
+dialog::backdrop{background:var(--fondo)}
+dialog[open]{animation:sale .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sale{from{transform:translateY(100%)}}
+dialog form,#fatto{padding:24px 24px 40px}
+dialog h2{font-size:46px;color:var(--fondo);padding-right:90px}
+#chiudi{position:absolute;top:16px;right:12px;background:none;font-weight:700;padding:0 12px}
+fieldset{border:0;margin:30px 0 0;padding:0}
+legend{font-size:22px;font-weight:800;padding:0}
+fieldset p{margin-bottom:10px}
+.voti{display:grid;gap:8px;grid-template-columns:repeat(5,1fr)}
+label{position:relative;display:grid;place-items:center;min-height:50px;border-radius:10px;background:var(--ghiaccio);font-weight:700;font-size:19px;text-align:center;cursor:pointer;line-height:1.1}
+label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label:has(:checked){background:var(--fondo);color:#fff}
+label:has(:focus-visible){outline:3px solid var(--scuro);outline-offset:2px}
+#errore{margin:22px 0 0;font-weight:700}
+#errore:empty{display:none}
+form .pieno,#fatto .pieno{width:100%;min-height:56px;margin-top:22px}
+#fatto p{font-size:21px;margin-top:14px}
+
+#prova{background:#222;color:#fff;font-size:15px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:relative;z-index:3}
+#prova p{width:100%;text-align:center}
+#prova button{background:#444;border-radius:8px;padding:0 9px;min-height:44px;flex:auto}
+#prova button[aria-pressed=true]{background:#fff;color:#222}
+@media(prefers-reduced-motion:reduce){.figura .cibo,.figura .abete g,.foto img{opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="prova" hidden>
+  <p>Anteprima: voti di esempio, non vengono salvati</p>
+  <button data-g="25">Natale</button><button data-g="26">S. Stefano</button><button data-g="0">404</button>
+  <button data-ora>Ore 17</button><button data-rivedi>Rivedi</button>
+</div>
+
+<main id="assente">
+  <h1>404</h1>
+  <p>Pagina non disponibile</p>
+</main>
+
+<main id="pranzo" hidden>
+  <div id="apertura">
+    <div class="testo"><h1 id="titolo"></h1><p>a casa Cerea</p></div>
+    <div id="scena" aria-hidden="true"></div>
+    <canvas id="neve" aria-hidden="true"></canvas>
+  </div>
+
+  <div id="menu">
+    <div id="portate"></div>
+    <section id="risultati" aria-live="polite"></section>
+    <section id="grazie"></section>
+  </div>
+
+  <nav id="azioni"><button class="pieno" id="vota">Vota il pranzo</button><button class="vuoto" id="vai">Risultati</button></nav>
+</main>
+
+<dialog id="scheda" aria-labelledby="titoloVoto">
+  <button id="chiudi" type="button">Chiudi</button>
+  <form id="modulo">
+    <h2 id="titoloVoto">Il tuo voto</h2>
+    <div id="campi"></div>
+    <p id="errore" role="alert"></p>
+    <button class="pieno" id="conferma">Conferma il voto</button>
+  </form>
+  <div id="fatto" hidden>
+    <h2>Voto registrato</h2>
+    <p>Trovi i risultati in fondo al menù, dalle 17:00.</p>
+    <button class="pieno" id="torna" type="button">Torna al menù</button>
+  </div>
+</dialog>
+
+<script>
+{
+// Da compilare con i dati del progetto Supabase. La chiave "publishable" è pubblica per natura.
+// Finché sono vuoti il menù funziona e il voto resta nascosto.
+const DB = { url: '', chiave: '' };
+
+const CATEGORIE = [
+  ['menu','Menù','Quanto era buono'],
+  ['servizio','Servizio','Piatti caldi, bicchieri pieni'],
+  ['location','Location','Tavola, casa, atmosfera'],
+  ['abbiocco','Abbiocco','10 vuol dire già sul divano'],
+];
+const PRANZI = {
+  25: { titolo:'Natale', menu:[
+    ['Aperitivo','aperitivo',['Tartine al salmone','Bruschetta con stracchino e cotechino','Crostino con cipolle marinate','Crostino lardo e amarene','Patatine e olive']],
+    ['Antipasti','antipasti',['Insalata di pollo','Affettati misti','Sottaceti','Sott’oli']],
+    ['Primi','lasagne',['Lasagne pistacchi e stracchino','Crespelle porri e speck','Crespelle prosciutto cotto e scamorza affumicata']],
+    ['Sorbetto'],
+    ['Secondi','arrosto',['Costine al vino rosso|con polenta','Arrosto alle erbe|con polenta']],
+    ['Per finire','finale',['Frutta fresca e secca','Panettone e pandoro','Crema pasticcera|sul pandoro e, per chi vuole, anche sul panettone','Caffè']],
+  ]},
+  26: { titolo:'Santo Stefano', menu:[
+    ['Aperitivo','aperitivo',['Tartine al salmone','Crostini vari','Patatine e olive']],
+    ['Antipasto','antipasti',['Formaggi con marmellate','Salumi vari','Sottaceti','Sott’oli']],
+    ['Primi','tortellini',['Lasagne alla bolognese','Tortellini in brodo']],
+    ['Sorbetto'],
+    ['Secondi','zampone',['Zampone con lenticchie e purè','Vitello tonnato']],
+    ['Per finire','finale',['Frutta fresca e secca','Panettone e pandoro','Caffè']],
+  ]},
+};
+
+// Orari con fuso italiano esplicito: non dipendono dalle impostazioni del telefono.
+const INIZIO25 = Date.parse('2026-12-25T00:00+01:00'), INIZIO26 = Date.parse('2026-12-26T05:00+01:00'), FINE = Date.parse('2026-12-27T05:00+01:00');
+const giornoA = t => t >= INIZIO25 && t < INIZIO26 ? 25 : t >= INIZIO26 && t < FINE ? 26 : 0;
+
+const $ = id => document.getElementById(id);
+const num = n => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+// Il QR porta a .../xmas/#ap495gr9ez: senza questa chiave si vede sempre il 404.
+const CHIAVE_QR = 'ap495gr9ez';
+const conChiave = () => location.hash.slice(1) === CHIAVE_QR;
+const PROVA = !location.hostname.endsWith('github.io') || (conChiave() && new URLSearchParams(location.search).has('prova'));
+const prova = { giorno: 25, dopo17: false, votato: {}, voti: {
+  25: [[9,8,9,7],[10,8,8,10],[8,9,9,8],[9,7,8,9]],
+  26: [[8,8,9,9],[9,9,8,10]],
+}};
+const votoAttivo = PROVA || !!DB.url;
+// Codice casuale di questo telefono: serve solo a non farlo votare due volte.
+const telefono = (() => {
+  const nuovo = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  try {
+    const id = localStorage.getItem('natale-telefono') || nuovo();
+    localStorage.setItem('natale-telefono', id);
+    return id;
+  } catch { return nuovo(); }
+})();
+let giorno = -1, stato = null, timer;
+
+/* ---------- Dati ---------- */
+async function rpc(nome, corpo = {}) {
+  const r = await fetch(`${DB.url}/rest/v1/rpc/${nome}`, { method:'POST', headers:{ apikey:DB.chiave, 'Content-Type':'application/json' }, body:JSON.stringify(corpo) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function statoProva() {
+  const risultati = {};
+  for (const g of [25, 26]) {
+    if (g !== prova.giorno || !prova.dopo17) continue;
+    const v = prova.voti[g];
+    const m = CATEGORIE.map((_, i) => v.reduce((s, x) => s + x[i], 0) / v.length);
+    risultati[g] = { voti:v.length, totale:m.reduce((a, b) => a + b) };
+    CATEGORIE.forEach(([k], i) => risultati[g][k] = m[i]);
+  }
+  return { giorno:prova.giorno, votanti:prova.voti[prova.giorno].length, votato:!!prova.votato[prova.giorno], risultati };
+}
+const leggi = async () => PROVA ? statoProva() : rpc('natale_stato', { p_dispositivo:telefono });
+async function invia(g, v) {
+  if (!PROVA) return rpc('natale_vota', { p_giorno:g, p_dispositivo:telefono, p_menu:v[0], p_servizio:v[1], p_location:v[2], p_abbiocco:v[3] });
+  if (prova.votato[g]) return 'gia_votato';
+  prova.voti[g].push(v); prova.votato[g] = true;
+  return 'ok';
+}
+
+/* ---------- Pagina ---------- */
+function mostra() {
+  const nuovo = PROVA ? prova.giorno : conChiave() ? giornoA(Date.now()) : 0;
+  if (nuovo === giorno) return;
+  giorno = nuovo;
+  $('assente').hidden = !!giorno;
+  $('pranzo').hidden = !giorno;
+  if ($('scheda').open) $('scheda').close();
+  if (!giorno) { delete document.documentElement.dataset.giorno; if (!PROVA) document.title = '404'; return; }
+  document.documentElement.dataset.giorno = giorno;
+  const p = PRANZI[giorno];
+  if (!PROVA) document.title = `Menù di ${p.titolo}`;
+  $('titolo').textContent = p.titolo;
+  $('portate').innerHTML = gronda + p.menu.map(([t, fig, piatti], i) => piatti
+    ? `<section>${filo()}<div class="figura">${ramoAbete(i)}${ramoAbete(i + 1)}${cibo(fig)}</div><h2>${t}</h2><ul>${piatti.map(x => { const [a, b] = x.split('|'); return `<li>${a}${b ? `<small>${b}</small>` : ''}</li>`; }).join('')}</ul></section>`
+    : `<section class="pausa">${colmo}<div class="dentro"><div class="figura">${cibo('sorbetto')}</div><h2>${t}</h2></div>${gronda}</section>`).join('');
+  $('grazie').innerHTML = `${filo()}<div class="figura foto">${ramoAbete(1)}${ramoAbete(2)}<img src="cuoche.jpg" width="900" height="675" alt="Annamaria e Simonetta in cucina con cappello da cuoca e panettone"></div><h2>Special thanks</h2><p>ad <strong>Annamaria e Simonetta Cerea</strong></p>`;
+  document.querySelectorAll('.figura').forEach(x => comparse.observe(x));
+  $('azioni').hidden = $('risultati').hidden = !votoAttivo;
+  stato = null;
+  segnaVotato();
+  campi();
+  apri();
+  aggiorna();
+}
+
+function apri() {
+  const a = $('apertura');
+  clearTimeout(timer);
+  scrollTo(0, 0);
+  a.classList.remove('intro');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  a.style.transition = 'none';
+  void a.offsetWidth;
+  a.classList.add('intro');
+  void a.offsetWidth;
+  a.style.transition = '';
+  timer = setTimeout(() => a.classList.remove('intro'), giorno === 26 ? 4700 : 3900);
+}
+
+async function aggiorna() {
+  if (!votoAttivo || !giorno) return;
+  const g = giorno;
+  try {
+    const s = await leggi();
+    if (g !== giorno) return;
+    stato = s;
+  } catch { if (!stato) $('risultati').innerHTML = filo() + '<h2>Risultati</h2><p>Non riesco a leggere i voti. Controlla la connessione: riprovo tra poco.</p>'; return; }
+  disegnaRisultati();
+  segnaVotato();
+}
+
+function disegnaRisultati() {
+  const r = stato.risultati, n = Number(stato.votanti);
+  const attesa = r[giorno] ? '' : `<p>${(PROVA ? prova.dopo17 : Date.now() >= Date.parse(`2026-12-${giorno}T17:00+01:00`)) ? '' : 'Si scoprono alle 17:00. '}${n === 0 ? 'Ancora nessun voto.' : n === 1 ? 'Per ora c’è 1 voto.' : `Per ora ci sono ${n} voti.`}</p>`;
+  $('risultati').innerHTML = filo() + '<h2>Risultati</h2>' + attesa + [giorno].filter(g => r[g]).map(g => `
+    <article class="esito"><header><h3>${PRANZI[g].titolo}</h3><span><strong>${num(r[g].totale)}</strong> su 40</span></header>
+    ${CATEGORIE.map(([k, t]) => `<div class="barra"><span>${t}</span><i style="--w:${Number(r[g][k]) * 10}%"></i><b>${num(r[g][k])}</b></div>`).join('')}
+    <p style="margin-top:10px">${Number(r[g].voti) === 1 ? 'Media di 1 voto' : `Media di ${Number(r[g].voti)} voti`}</p></article>`).join('');
+}
+
+/* ---------- Voto ---------- */
+function campi() {
+  $('campi').innerHTML = CATEGORIE.map(([k, t, d]) => `<fieldset><legend>${t}</legend><p>${d}</p><div class="voti">${Array.from({ length:10 }, (_, i) => `<label><input type="radio" name="${k}" id="${k}${i + 1}" value="${i + 1}"><span>${i + 1}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('modulo').hidden = false;
+  $('fatto').hidden = true;
+  $('errore').textContent = '';
+}
+function segnaVotato() {
+  $('vota').disabled = !!stato?.votato;
+  $('vota').textContent = stato?.votato ? 'Hai già votato' : 'Vota il pranzo';
+}
+$('vota').onclick = () => {
+  $('scheda').showModal(); $('scheda').scrollTop = 0; aggiorna();
+};
+$('chiudi').onclick = () => $('scheda').close();
+$('torna').onclick = () => { $('scheda').close(); $('risultati').scrollIntoView(); };
+$('vai').onclick = () => { aggiorna(); $('risultati').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+$('modulo').onsubmit = async e => {
+  e.preventDefault();
+  const d = new FormData(e.target), g = giorno;
+  const manca = CATEGORIE.map(c => c[0]).find(k => !d.get(k));
+  if (manca) {
+    $('errore').textContent = `Manca il voto per ${CATEGORIE.find(c => c[0] === manca)[1]}.`;
+    document.querySelector(`[name=${manca}]`).closest('fieldset').scrollIntoView({ block:'center' });
+    return;
+  }
+  $('conferma').disabled = true;
+  $('errore').textContent = '';
+  try {
+    const esito = await invia(g, CATEGORIE.map(c => +d.get(c[0])));
+    if (esito === 'ok') {
+      $('modulo').hidden = true; $('fatto').hidden = false; $('scheda').scrollTop = 0;
+    } else $('errore').textContent = esito === 'gia_votato' ? 'Da questo telefono hai già votato oggi.' : 'La votazione di questa giornata è chiusa. Ricarica la pagina.';
+  } catch { $('errore').textContent = 'Voto non inviato. Controlla la connessione e premi di nuovo Conferma.'; }
+  $('conferma').disabled = false;
+  aggiorna();
+};
+
+/* ---------- Scena ---------- */
+let seme = 7;
+const caso = (a, b) => { seme = (seme * 16807) % 2147483647; return a + (b - a) * seme / 2147483647; };
+const f = n => n.toFixed(1);
+const ripeti = (n, fn) => Array.from({ length:n }, (_, i) => fn(i)).join('');
+const COLORI = ['rosso','oro','verde','uvetta'];
+const svg = s => `<svg viewBox="-80 0 550 680">${s}</svg>`;
+const sfera = (id, a, b, c) => `<radialGradient id="${id}" cx=".34" cy=".28" r=".8"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const lineare = (id, stop, dir = 'x2="0" y2="1"') => `<linearGradient id="${id}" ${dir}>${stop.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+
+function abete(x, y, h, colore) {
+  return `<path fill="${colore}" d="M${x} ${y - h}l${h * .16} ${h * .34}h${-h * .06}l${h * .16} ${h * .32}h${-h * .07}l${h * .18} ${h * .34}h${-h * .74}l${h * .18} ${-h * .34}h${-h * .07}l${h * .16} ${-h * .32}h${-h * .06}z"/>`;
+}
+
+function paesaggio() {
+  return `<circle cx="62" cy="262" r="86" fill="url(#alone)"/><circle cx="62" cy="262" r="27" fill="#fff6dc"/><g fill="#eadfbd"><circle cx="54" cy="255" r="5"/><circle cx="70" cy="268" r="7"/><circle cx="65" cy="248" r="3"/></g>
+  <path fill="var(--colle1)" d="M-80 470Q0 395 95 450T270 425 470 455V680H-80Z"/>
+  ${[[-52,462,54],[-22,452,70],[14,446,48],[344,446,56],[446,460,66]].map(a => abete(...a, 'var(--bosco)')).join('')}
+  <g><path fill="#3b1d1a" d="M374 432h52v34h-52z"/><path fill="#fff" d="M366 435l34-27 34 27-5 4-29-21-29 21z"/><path fill="#3b1d1a" d="M412 404h8v18l-8-6z"/><path fill="#ffd66b" d="M382 442h12v12h-12zM406 442h12v12h-12z"/><path stroke="#3b1d1a" stroke-width="1.6" d="M388 442v12M382 448h12M412 442v12M406 448h12"/></g>
+  <path fill="var(--colle2)" d="M-80 505Q40 445 170 490T470 480V680H-80Z"/>`;
+}
+
+function albero() {
+  let s = '<path fill="#4b2a18" d="M181 545h28l5 52h-38z"/>', addobbi = '', k = 0;
+  for (let i = 0; i < 7; i++) {
+    const yb = 562 - i * 46, ya = yb - 98 + i * 2, w = 130 - i * 17, n = 13 - i;
+    const orlo = x => yb + 15 * (1 - (x / w) ** 2);
+    let d = `M195 ${ya}Q${f(195 - w * .3)} ${f(yb - 42)} ${195 - w} ${yb}`, neve = '';
+    for (let j = 0; j < n; j++) {
+      const x = -w + (j + 1) * 2 * w / n, m = x - w / n;
+      d += `Q${f(195 + m)} ${f(orlo(m) + 13)} ${f(195 + x)} ${f(orlo(x) - (j === n - 1 ? 0 : 5))}`;
+      if ((j + i) % 2 === 0) neve += `<ellipse cx="${f(195 + m)}" cy="${f(orlo(m) + 1)}" rx="${f(w / n * .95)}" ry="4.2" transform="rotate(${f(m / w * 24)} ${f(195 + m)} ${f(orlo(m))})"/>`;
+    }
+    d += `Q${f(195 + w * .3)} ${f(yb - 42)} 195 ${ya}Z`;
+    // Aghi: tratti brevi che seguono la caduta del ramo, chiari dal lato della luna
+    const aghi = ['', '', ''];
+    for (let j = 0; j < 150 - i * 14; j++) {
+      const t = Math.sqrt(caso(.02, 1)), x = caso(-1, 1) * w * t * .93, y = ya + (orlo(x) - ya) * Math.max(t, Math.abs(x) / w) - 3, l = caso(6, 13);
+      aghi[x < caso(-w * .7, w * .35) ? 2 : caso(0, 1) < .5 ? 0 : 1] += `M${f(195 + x)} ${f(y)}l${f(x / w * l * .9 + caso(-2, 2))} ${f(l * .75)}`;
+    }
+    s += `<g class="ramo" style="--i:${i}"><path fill="url(#chioma)" d="${d}"/><g fill="none" stroke-linecap="round" stroke-width="1.7"><path stroke="#0a2f1d" d="${aghi[0]}"/><path stroke="#2c7a48" d="${aghi[1]}"/><path stroke="#5cab68" d="${aghi[2]}"/></g><g fill="#fff">${neve}</g></g>`;
+    if (i < 6) {
+      const g = w * .7, y = yb - 24;
+      addobbi += `<path class="addobbo" style="--i:${k++}" fill="none" stroke="#ffd35a" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0 5.6" d="M${f(195 - g)} ${y}Q195 ${y + 30} ${f(195 + g)} ${y - 4}"/>`;
+      const p = i % 2 ? [-.6, -.05, .58] : [-.38, .3, .74];
+      p.slice(0, i > 4 ? 2 : 3).forEach((q, j) => {
+        const x = 195 + q * w, by = orlo(q * w) - 6, r = 9.5 - i * .6;
+        addobbi += `<g class="addobbo" style="--i:${k++}"><path fill="#e0a92e" d="M${f(x - 2.5)} ${f(by - r - 4)}h5v5h-5z"/><circle cx="${f(x)}" cy="${f(by)}" r="${f(r)}" fill="url(#${['p1','p2','p3'][(i + j) % 3]})"/><ellipse cx="${f(x - r * .35)}" cy="${f(by - r * .42)}" rx="${f(r * .28)}" ry="${f(r * .18)}" fill="#fff" opacity=".85" transform="rotate(-35 ${f(x - r * .35)} ${f(by - r * .42)})"/></g>`;
+      });
+    }
+  }
+  return s + addobbi;
+}
+
+function luci() {
+  const g = ['', '', '', ''];
+  let k = 0;
+  for (let i = 0; i < 6; i++) for (const q of [-.78, -.42, -.12, .2, .5, .8].slice(0, 6 - (i >> 1))) {
+    const yb = 562 - i * 46, w = 130 - i * 17, x = 195 + q * w * .88 + (i % 2) * 5, y = yb - 30 + 15 * (1 - q * q) + (k % 3) * 5;
+    g[k++ % 4] += `<circle cx="${f(x)}" cy="${f(y)}" r="11" fill="url(#bagliore)"/><circle cx="${f(x)}" cy="${f(y)}" r="2.7" fill="#fffbe0"/>`;
+  }
+  const punte = ripeti(10, i => { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 8.5 : 20; return `${f(195 + Math.cos(a) * r)},${f(196 + Math.sin(a) * r)} `; });
+  return `<g id="luci">${g.map((c, i) => `<g class="luce" style="--i:${i}">${c}</g>`).join('')}</g><g class="stella"><circle cx="195" cy="196" r="48" fill="url(#bagliore)"/><polygon points="${punte}" fill="url(#oro)" stroke="#fff3c0" stroke-width="1.5" stroke-linejoin="round"/></g>`;
+}
+
+function candito(x, y, c, r, i, classe = 'candito') {
+  return `<g class="${classe}" style="--i:${i}"><g transform="translate(${f(x)} ${f(y)}) rotate(${r})"><rect x="-7" y="-4" width="15" height="11" rx="4" fill="#5a2608" opacity=".45"/><rect x="-7.5" y="-6" width="14.5" height="11" rx="${c === 3 ? 5.5 : 3.5}" fill="url(#${COLORI[c]})"/><rect x="-5" y="-4.4" width="6" height="2.2" rx="1.1" fill="#fff" opacity=".6"/></g></g>`;
+}
+
+const CUPOLA = 'M-90-74C-120-98-116-150-72-176-40-195 40-195 72-176 116-150 120-98 90-74Q0-56-90-74Z';
+
+const FACCIA1 = 'M0-189C-16-189-28-182-36-170-50-152-60-130-57-108-54-92-49-84-45-76L-39 3 0-5Z';
+const FACCIA2 = 'M0-189C26-189 42-182 55-172 78-156 92-132 88-112 85-94 76-84 69-78L60 1 0-5Z';
+
+function panettone() {
+  seme = 99;
+  // Pirottino a pieghe
+  let pieghe = '';
+  for (let i = 0; i < 18; i++) {
+    const a = -1 + i / 9, b = a + 1 / 18, c = a + 1 / 9, X = t => 90 * Math.sin(t * Math.PI / 2), Z = t => 78 * Math.sin(t * Math.PI / 2), giu = t => 9 * Math.cos(t * Math.PI / 2);
+    const lato = (p, q, col) => `<path fill="${col}" d="M${f(X(p))} ${f(-84 + giu(p))}L${f(X((p + q) / 2))} ${f(-88 + giu(p))} ${f(X(q))} ${f(-84 + giu(q))} ${f(Z(q))} ${f(-5 + giu(q))} ${f(Z(p))} ${f(-5 + giu(p))}Z"/>`;
+    pieghe += lato(a, b, '#a85f2c') + lato(b, c, '#7c3f19');
+  }
+  const cesto = `<g class="cesto">${pieghe}
+    <path fill="none" stroke="#ffd35a" stroke-width="7" d="M-87.5-62Q0-44 87.5-62"/><path fill="none" stroke="#c4152f" stroke-width="13" d="M-85-42Q0-24 85-42"/><path fill="none" stroke="#ffd35a" stroke-width="2.4" stroke-dasharray="5 5" d="M-85-42Q0-24 85-42"/><path fill="none" stroke="#ffd35a" stroke-width="4" d="M-82-22Q0-4 82-22"/>
+    <path fill="url(#lati)" d="M-90-84Q0-66 90-84L78-5Q0 13-78-5Z"/></g>`;
+  // Crosta: porosità, taglio a croce, mandorle, canditi, zucchero a velo
+  const pori = ripeti(150, () => { const x = caso(-104, 104), y = caso(-182, -74); return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(caso(1, 3.6))}" ry="${f(caso(.7, 1.9))}" fill="${caso(0, 1) < .55 ? '#6d300b' : '#ffcf85'}" opacity="${f(caso(.12, .38))}"/>`; });
+  const mandorla = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path fill="#5a2608" opacity=".4" d="M-13 2Q0-8 14 2 0 12-13 2Z"/><path fill="url(#mandorla)" d="M-13 0Q0-10 14 0 0 9-13 0Z"/><path fill="none" stroke="#a7642a" stroke-width=".8" d="M-9 0Q0-3 10 0M-6-3Q0-5 7-3M-6 3Q0 3 7 3"/></g>`;
+  const frutta = [[-82,-126,0,-30],[-60,-104,1,12],[-36,-126,2,-14],[-88,-98,3,20],[-20,-92,0,8],[8,-116,1,-22],[30,-90,3,0],[50,-122,0,24],[74,-98,2,-12],[92,-122,1,40],[-54,-152,3,-30],[62,-154,1,30],[-6,-146,2,0],[36,-146,3,18],[96,-94,0,14]].map(([x, y, c, r], i) => candito(x, y, c, r, i)).join('');
+  const velo = ripeti(170, () => { const a = caso(0, 6.28), r = Math.sqrt(caso(0, 1)); return `<circle cx="${f(Math.cos(a) * r * 82)}" cy="${f(-168 + Math.sin(a) * r * 26)}" r="${f(caso(.7, 2.3))}"/>`; });
+  const cupola = `<g class="cupola"><path fill="url(#crosta)" d="${CUPOLA}"/><g clip-path="url(#cl-cupola)">${pori}
+    <path fill="#7d3c10" d="M-70-143Q0-178 74-138 0-160-70-143Z"/><path fill="url(#mollica)" d="M-64-146Q0-175 68-142 0-164-64-146Z"/><path fill="#7d3c10" d="M-8-192Q16-150 6-104-10-146-8-192Z"/><path fill="url(#mollica)" d="M-5-188Q12-150 5-113-7-148-5-188Z"/>
+    ${mandorla(-30, -106, 20)}${mandorla(58, -78, -14)}${mandorla(-66, -80, 10)}${mandorla(34, -128, -40)}${mandorla(-78, -146, -48)}
+    ${frutta}<g class="zucchero" fill="#fff"><path opacity=".78" d="M-62-180Q-66-164-50-166-44-154-32-163-22-150-10-161 2-152 12-162 24-151 34-163 48-155 52-167 66-166 62-180 0-206-62-180Z"/><g opacity=".9">${velo}</g></g>
+    <path fill="url(#ombraCupola)" d="${CUPOLA}"/></g><path fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" d="M-101-128Q-96-148-76-161"/></g>`;
+  return cesto + cupola;
+}
+
+const mollica = (n, x0, x1, y0, y1) => ripeti(n, () => `<ellipse cx="${f(caso(x0, x1))}" cy="${f(caso(y0, y1))}" rx="${f(caso(1.2, 3))}" ry="${f(caso(2, 6))}" fill="#d79a3a" opacity="${f(caso(.35, .75))}"/>`);
+const dentro = lista => lista.map(([x, y, c, r]) => `<g transform="translate(${x} ${y}) scale(.72)">${candito(0, 0, c, r, 0, '')}</g>`).join('');
+
+function primoPiano() {
+  const intero = panettone();
+  // Spicchio tolto fino all'asse del panettone: due facce che si incontrano al centro, sotto si vede la neve
+  const tagliato = `<g clip-path="url(#cl-taglio)">${intero.replace(/class="(cesto|cupola|candito|zucchero)"/g, '')}</g>
+    <path fill="url(#fetta1)" d="${FACCIA1}"/><path fill="url(#fetta2)" d="${FACCIA2}"/>
+    <g clip-path="url(#cl-f1)">${mollica(34, -54, -2, -180, -8)}${dentro([[-14,-160,0,10],[-38,-136,2,-20],[-16,-118,1,0],[-42,-96,3,30],[-14,-78,0,-10],[-32,-56,1,15],[-12,-34,3,0],[-30,-18,2,0]])}<path fill="#7a3a0e" opacity=".14" d="M-9-190H0V0H-9Z"/></g>
+    <g clip-path="url(#cl-f2)">${mollica(48, 3, 86, -180, -8)}${dentro([[20,-164,1,0],[50,-150,0,20],[24,-132,3,0],[72,-124,2,-15],[46,-108,1,10],[18,-94,2,0],[66,-88,0,0],[40,-66,3,20],[16,-48,0,-10],[54,-40,2,0],[30,-22,1,0]])}<path fill="#7a3a0e" opacity=".2" d="M0-190H12V0H0Z"/></g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#8a4513" stroke-width="4.5" d="M-45-76C-49-84-54-92-57-108-60-130-50-152-36-170-28-182-16-189 0-189 26-189 42-182 55-172 78-156 92-132 88-112 85-94 76-84 69-78"/><path stroke="#fff" stroke-width="3.5" opacity=".9" d="M-30-177C-22-185-12-190 0-190 24-190 38-184 50-176"/><path stroke="#6f3615" stroke-width="3.5" d="M-45-76L-39 3M69-78L60 1"/><path stroke="#c98a38" stroke-width="1.5" d="M0-187V-5"/></g>`;
+  const fetta = `<g transform="translate(318 646)"><g class="piatto"><ellipse cy="6" rx="64" ry="15" fill="#22334a" opacity=".2"/><ellipse rx="62" ry="14" fill="#fff"/><ellipse cy="-1.5" rx="45" ry="8.5" fill="#dfe8f0"/></g>
+    <g class="fetta"><path fill="#7c3f19" d="M-32-2L30-6 40-52-34-50Z"/><path fill="url(#crosta)" d="M-34-50C-46-74-34-108-6-116 26-118 52-88 40-50Z"/><path fill="url(#fetta1)" d="M-30-4L24-7 32-52C40-84 20-108-6-110-30-102-38-74-29-50Z"/>${mollica(34, -24, 24, -98, -14)}${dentro([[-14,-88,0,10],[10,-92,2,-20],[-16,-60,3,0],[16,-64,1,30],[0,-40,0,-10],[-14,-22,2,0],[16,-26,3,0]])}</g></g>`;
+  const pacco = (x, y, w, h, a, b, n) => `<g class="pacco ${n}"><g transform="translate(${x} ${y})"><ellipse cx="${w / 2}" cy="2" rx="${w * .62}" ry="8" fill="#22334a" opacity=".22"/><path fill="${a}" d="M0 ${-h}h${w}V0H0z"/><path fill="#000" opacity=".16" d="M${w * .7} ${-h}h${w * .3}V0H${w * .7}z"/><path fill="${a}" d="M-4 ${-h - 11}h${w + 8}v13H-4z"/><path fill="#fff" opacity=".14" d="M-4 ${-h - 11}h${w + 8}v13H-4z"/><path fill="${b}" d="M${w / 2 - 5} ${-h - 11}h10V0h-10z"/><path fill="${b}" d="M${w / 2} ${-h - 11}c-8-24-32-20-24-6 4 6 14 7 24 6 10 1 20 0 24-6 8-14-16-18-24 6z"/><path fill="#000" opacity=".22" d="M${w / 2 - 3} ${-h - 12}c-6-12-19-12-15-6 2 4 9 6 15 6zM${w / 2 + 3} ${-h - 12}c6-12 19-12 15-6-2 4-9 6-15 6z"/></g></g>`;
+  return `<path fill="url(#suolo)" d="M-80 590Q30 555 175 580T470 566V681H-80Z"/><path fill="#fff" opacity=".7" d="M-80 590Q30 555 175 580T470 566V572Q330 594 175 587T-80 597Z"/>
+    ${pacco(18, 622, 58, 46, '#1f7a57', '#ffd35a', '')}${pacco(300, 628, 62, 54, '#f3eee6', '#c4152f', 'solo25')}
+    <ellipse class="ombra" cx="183" cy="653" rx="112" ry="15" fill="#22334a" opacity=".28"/>
+    <g transform="translate(180 646)"><g class="sano">${intero}</g><g class="solo26"><g class="tagliato">${tagliato}</g></g></g><g class="solo26">${fetta}</g>`;
+}
+
+const defs = `<defs>${sfera('p1', '#ff8a8a', '#d3152f', '#6d0417')}${sfera('p2', '#fff3b8', '#f0b32b', '#94590a')}${sfera('p3', '#ffffff', '#cfdcec', '#6f86a5')}
+  ${sfera('crosta', '#f3b45c', '#cc7a2a', '#7a3a0e')}${sfera('rosso', '#ff7d7d', '#d3152f', '#8c0a1e')}${sfera('verde', '#a8dd74', '#4a9a35', '#24601d')}${sfera('oro', '#fff0a8', '#ffbe35', '#d07f10')}${sfera('uvetta', '#8b5140', '#4a1f14', '#250c07')}
+  ${sfera('gelo1', '#ffffff', '#fff3b0', '#e6cf6a')}${sfera('gelo2', '#ffffff', '#ffd3dc', '#e58fa3')}${sfera('agrume', '#ffc46b', '#f58a1f', '#c65a08')}${lineare('vino', [[0, '#ffe58a'], [1, '#e8a92e']])}
+  ${sfera('mandorla', '#fbe3bd', '#e2b074', '#b87a3c')}
+  ${lineare('chioma', [[0, '#2f8450'], [.6, '#185c37'], [1, '#0b3521']])}${lineare('suolo', [[0, '#ffffff'], [.45, 'var(--ghiaccio)'], [1, 'var(--carta)']])}
+  ${lineare('mollica', [[0, '#ffdf94'], [1, '#e9a94a']])}${lineare('fetta1', [[0, '#ffeeb5'], [1, '#f8d079']])}${lineare('fetta2', [[0, '#f8d481'], [1, '#e4ab4d']])}
+  ${lineare('lati', [[0, '#2b0f0399'], [.25, '#2b0f0300'], [.7, '#2b0f0300'], [1, '#2b0f03aa']], 'x2="1" y2="0"')}${lineare('ombraCupola', [[0, '#3b140000'], [.72, '#3b140000'], [1, '#3b140088']])}
+  <radialGradient id="bagliore"><stop stop-color="#fff0a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd35a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd35a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="alone"><stop stop-color="#fff6dc" stop-opacity=".4"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+  <clipPath id="cl-cupola"><path d="${CUPOLA}"/></clipPath><clipPath id="cl-taglio"><path clip-rule="evenodd" d="M-140-230H140V30H-140ZM0-189C-16-189-28-182-36-170-50-152-60-130-57-108-54-92-49-84-45-76L-39 3V29H60V1L69-78C76-84 85-94 88-112 92-132 78-156 55-172 42-182 26-189 0-189Z"/></clipPath><clipPath id="cl-f1"><path d="${FACCIA1}"/></clipPath><clipPath id="cl-f2"><path d="${FACCIA2}"/></clipPath></defs>`;
+// Sorpresa: doppio tocco sulla casetta e qualcuno risponde
+const fumetto = `<g id="fumetto"><path fill="#fff" stroke="#3b1d1a" stroke-width="3" stroke-linejoin="round" d="M262 300H434Q452 300 452 318V360Q452 378 434 378H424L412 402 400 378H262Q244 378 244 360V318Q244 300 262 300Z"/><text x="348" y="333" text-anchor="middle">Siete solo<tspan x="348" dy="30">una costola!</tspan></text></g><rect id="casetta" x="344" y="392" width="112" height="92" fill="#000" fill-opacity="0"/>`;
+$('scena').innerHTML = svg(defs + paesaggio() + albero()) + svg(luci()) + svg(primoPiano() + fumetto);
+let ultimoTocco = 0, chiusura;
+$('casetta').onclick = e => {
+  const doppio = e.timeStamp - ultimoTocco < 450;
+  ultimoTocco = doppio ? 0 : e.timeStamp;
+  if (!doppio) return;
+  clearTimeout(chiusura);
+  $('fumetto').classList.add('aperto');
+  chiusura = setTimeout(() => $('fumetto').classList.remove('aperto'), 4500);
+};
+$('apertura').onclick = () => { clearTimeout(timer); $('apertura').classList.remove('intro'); };
+
+/* ---------- Figure del menù ---------- */
+const lampadina = ['#ffd35a', '#ff6b6b', '#7ddc8a', '#8fd0ff'];
+function filo() {
+  // Cinque archi di cavo, lampadine appese lungo la curva
+  let cavo = 'M-4 6', luci = ['', '', '', ''], k = 0;
+  for (let a = 0; a < 5; a++) {
+    const x0 = -4 + a * 79.6;
+    cavo += `Q${f(x0 + 39.8)} 34 ${f(x0 + 79.6)} 6`;
+    for (const t of [.14, .38, .62, .86]) {
+      const x = x0 + 79.6 * t, y = 6 + 56 * t * (1 - t), c = lampadina[k % 4];
+      luci[k++ % 4] += `<circle cx="${f(x)}" cy="${f(y + 9)}" r="12" fill="${c}" opacity=".22"/><path fill="${c}" d="M${f(x - 3)} ${f(y + 4)}h6c4 7 1 12-3 14-4-2-7-7-3-14z"/><path fill="#fff" opacity=".7" d="M${f(x - 2)} ${f(y + 7)}q-2 4 0 7l1.500-1q-1-3 0-6z"/><path fill="#1c3a2a" d="M${f(x - 3.4)} ${f(y - .5)}h6.800v5h-6.800z"/>`;
+    }
+  }
+  return `<svg class="filo" viewBox="0 0 390 48" aria-hidden="true"><path fill="none" stroke="#12291d" stroke-width="2.6" d="${cavo}"/>${luci.map((l, i) => `<g class="luce" style="--i:${i}">${l}</g>`).join('')}</svg>`;
+}
+const gronda = '<svg class="gronda" viewBox="0 0 390 62" aria-hidden="true"><path fill="#000" opacity=".16" d="M0 0H390V34Q372 46 352 34 330 24 306 38 276 52 246 36 214 22 184 38 150 54 118 36 88 22 58 38 28 50 0 34Z"/><path fill="var(--carta)" d="M0 0H390V26Q382 34 372 33L368 52 363 33Q340 18 318 29L314 44 309 32Q276 44 252 29L247 58 241 26Q214 14 190 29L186 42 181 32Q150 46 122 29L118 50 112 27Q88 14 64 28L60 45 55 31Q28 42 0 26Z"/></svg>';
+const colmo = '<svg class="colmo" viewBox="0 0 390 30" aria-hidden="true"><path fill="var(--carta)" d="M0 31V20Q40 2 92 15T196 11 300 15 390 10V31Z"/></svg>';
+
+function ramoAbete(n) {
+  seme = 31 + n * 17;
+  const s = ['', '', ''], rametto = (x0, y0, x1, y1, l) => {
+    const q = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / q, uy = (y1 - y0) / q;
+    for (let t = 0; t < q; t += 1.5) for (const v of [-1, 1]) {
+      const m = l * (1 - .55 * t / q) * caso(.8, 1.15), a = .75;
+      s[Math.floor(caso(0, 2.99))] += `M${f(x0 + ux * t)} ${f(y0 + uy * t)}l${f((ux * a - uy * v * .75) * m)} ${f((uy * a + ux * v * .75) * m)}`;
+    }
+  };
+  rametto(-6, 22, 88, 46, 15); rametto(18, 28, 62, 6, 12); rametto(22, 30, 56, 78, 13); rametto(-6, 34, 26, 88, 13);
+  const palla = (x, y, r, c, da) => `<path stroke="#ffd35a" stroke-width="1.4" d="M${x} ${da}V${y - r}"/><path fill="#e0a92e" d="M${x - 3} ${y - r - 4}h6v5h-6z"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${c})"/><ellipse cx="${x - r * .35}" cy="${y - r * .4}" rx="${r * .28}" ry="${r * .18}" fill="#fff" opacity=".85"/>`;
+  const p = [['p2', 'p1'], ['p3', 'p2'], ['p1', 'p3']][n % 3];
+  return `<svg class="abete" viewBox="0 0 112 112" aria-hidden="true"><g><path stroke="#4b2a18" stroke-width="3" fill="none" d="M-6 22L84 45M18 28L58 8M22 30L54 74M-6 34L24 84"/><g fill="none" stroke-width="2" stroke-linecap="round"><path stroke="#0d3f26" d="${s[0]}"/><path stroke="#2c8450" d="${s[1]}"/><path stroke="#63b873" d="${s[2]}"/></g><g fill="#fff"><ellipse cx="60" cy="33" rx="11" ry="3.500" transform="rotate(14 60 33)"/><ellipse cx="40" cy="13" rx="9" ry="3" transform="rotate(-26 40 13)"/><ellipse cx="18" cy="22" rx="8" ry="3" transform="rotate(14 18 22)"/></g>${palla(76, 78, 11, p[0], 44)}${palla(36, 92, 9, p[1], 52)}</g></svg>`;
+}
+
+const vapore = (x, y) => `<g class="vapore" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round">${[-16, 0, 16].map((d, i) => `<path style="--i:${i}" d="M${x + d} ${y}q-7-8 0-15t0-15"/>`).join('')}</g>`;
+const piatto = (y = 100, rx = 72) => `<ellipse cx="80" cy="${y + 6}" rx="${rx}" ry="13" fill="#000" opacity=".22"/><ellipse cx="80" cy="${y}" rx="${rx}" ry="14" fill="#fff"/><ellipse cx="80" cy="${y - 1}" rx="${rx - 15}" ry="9" fill="#dfe6ec"/>`;
+const foglia = (x, y, r, k = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path fill="#2f8a4c" d="M0 0Q7-11 22 0 7 11 0 0Z"/><path stroke="#165c30" d="M2 0H18"/></g>`;
+const rosmarino = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})" stroke="#3f8f4f" stroke-width="2.200" stroke-linecap="round"><path d="M0 0H34"/><path d="${[4, 10, 16, 22, 28].map(t => `M${t} 0l5-6M${t} 0l5 6`).join('')}"/></g>`;
+
+const FIGURE = {
+  aperitivo() {
+    const calice = (x, r, n) => `<g transform="translate(${x} 116) rotate(${r})"><ellipse cy="1" rx="15" ry="4" fill="#e8f1f6"/><path stroke="#e8f1f6" stroke-width="3" d="M0 0V-34"/><path fill="#fff" fill-opacity=".28" d="M-14-100Q-19-42 0-34 19-42 14-100Z"/><path fill="url(#vino)" d="M-14.500-82Q-15-42 0-37 15-42 14.500-82Z"/><ellipse cy="-82" rx="14.500" ry="3.500" fill="#fff3b8"/>${ripeti(6, i => `<circle class="bolla" style="--i:${i + n}" cx="${[-6, 4, -2, 7, 1, -8][i]}" cy="${-44 - (i % 3) * 5}" r="${1.3 + i % 2 * .7}" fill="#fff"/>`)}<path stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8" d="M-10-94Q-12-64-8-52"/><ellipse cy="-100" rx="14" ry="3" fill="none" stroke="#fff" stroke-width="1.500"/></g>`;
+    return calice(56, 9, 0) + calice(104, -9, 3) + '<g fill="#ffe9a0"><path class="scintilla" d="M80-6l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></g>';
+  },
+  antipasti() {
+    const salame = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cy="2.500" rx="17" ry="13" fill="#000" opacity=".2"/><ellipse rx="17" ry="13" fill="#f7ddd2"/><ellipse rx="15" ry="11.200" fill="#b8323a"/><g fill="#f9d9d0"><circle cx="-6" cy="-4" r="1.800"/><circle cx="4" cy="-6" r="1.500"/><circle cx="7" cy="2" r="2"/><circle cx="-2" cy="3" r="1.600"/><circle cx="-9" cy="3" r="1.300"/><circle cx="2" cy="8" r="1.500"/></g></g>`;
+    const oliva = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="7.500" ry="6" fill="#7d9a35"/><circle cx="4" r="2.300" fill="#d3152f"/><ellipse cx="-2" cy="-2.500" rx="2.500" ry="1.300" fill="#fff" opacity=".6"/></g>`;
+    return `<ellipse cx="80" cy="106" rx="76" ry="13" fill="#000" opacity=".22"/><path fill="#7a431c" d="M8 82Q8 66 26 64H134Q152 66 152 82V92Q152 106 134 108H26Q8 106 8 92Z"/><path fill="#c98645" d="M8 80Q8 62 26 60H134Q152 62 152 80T134 100H26Q8 98 8 80Z"/><path fill="none" stroke="#a7662b" stroke-width="1.500" d="M20 70Q70 64 140 71M16 82Q90 76 146 84M24 93Q80 88 138 93"/>${salame(36, 74)}${salame(54, 79)}${salame(72, 84)}<path fill="#e8a92e" d="M88 74L128 58 136 80 92 94Z"/><path fill="#ffdf7a" d="M88 66L128 48 128 58 88 76Z" /><path fill="#ffe89c" d="M88 66L128 48 136 70 92 84Z"/><g fill="#e0a93a"><ellipse cx="108" cy="66" rx="4.500" ry="3"/><ellipse cx="121" cy="60" rx="3" ry="2"/><ellipse cx="101" cy="75" rx="3" ry="2"/><ellipse cx="122" cy="70" rx="4" ry="2.500"/></g>${oliva(24, 92)}${oliva(108, 95)}${oliva(123, 91)}${rosmarino(50, 58, -14)}`;
+  },
+  lasagne() {
+    const strati = ripeti(4, i => `<path fill="#f3c65f" d="M36 ${64 + i * 9}q22 4 44 1t44-1v5q-22 0-44 2t-44-2z"/><path fill="${i % 2 ? '#fff6df' : '#8fb84a'}" d="M36 ${69 + i * 9}q22 4 44 1t44-1v4q-22 0-44 2t-44-2z"/>`);
+    return `${piatto()}<path fill="#d9973c" d="M36 62H124V98Q80 104 36 98Z"/>${strati}<path fill="#000" opacity=".12" d="M104 62H124V98L104 100Z"/><path fill="url(#oro)" d="M30 60Q40 42 54 44H112Q124 44 130 60 128 68 118 65 112 76 106 66 92 70 84 66 76 80 70 67 56 70 50 65 42 74 38 66 30 68 30 60Z"/><g fill="#6f9f35">${[[48,54],[60,49],[72,57],[86,50],[98,57],[110,51],[118,59],[92,62],[56,60]].map(([x, y], i) => `<path d="M${x - 4} ${y}l4-3 5 2-3 4z" transform="rotate(${i * 40} ${x} ${y})"/>`).join('')}</g><g fill="#c9701f" opacity=".5"><ellipse cx="66" cy="54" rx="6" ry="2.500"/><ellipse cx="104" cy="60" rx="6" ry="2.500"/></g>${foglia(76, 47, -30, .8)}${vapore(80, 36)}`;
+  },
+  tortellini() {
+    const t = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path fill="#a9701f" opacity=".5" d="M-13 5Q0 13 13 5L8 9H-8Z"/><path fill="url(#mollica)" stroke="#c98a38" d="M-13 5Q-14-6 0-10 14-6 13 5 7 10 4 3 0-1-4 3-7 10-13 5Z"/><path fill="none" stroke="#fff3cf" stroke-width="1.600" stroke-linecap="round" d="M-8-2Q-4-7 1-7"/></g>`;
+    return `<ellipse cx="80" cy="118" rx="58" ry="9" fill="#000" opacity=".22"/><path fill="#fff" d="M14 66Q18 112 60 116H100Q142 112 146 66Z"/><path fill="#c4152f" d="M17 80Q18 86 20 90 80 104 140 90 142 86 143 80 80 95 17 80Z"/><path fill="#000" opacity=".1" d="M112 74Q112 104 92 116H100Q142 112 146 66Z"/><ellipse cx="80" cy="66" rx="66" ry="17" fill="#fff"/><ellipse cx="80" cy="67" rx="58" ry="13" fill="#e9b04a"/><ellipse cx="80" cy="69" rx="54" ry="10.500" fill="#f5c96b"/>${t(46, 64, -10)}${t(78, 60, 8)}${t(111, 64, 14)}${t(62, 72, 5)}${t(95, 73, -8)}<g fill="#fff" opacity=".6"><circle cx="34" cy="70" r="2"/><circle cx="126" cy="71" r="2.400"/><circle cx="79" cy="77" r="1.600"/></g>${vapore(80, 40)}`;
+  },
+  sorbetto() {
+    return `<ellipse cx="80" cy="128" rx="34" ry="6" fill="#000" opacity=".14"/><ellipse cx="80" cy="125" rx="26" ry="6" fill="#c9deec"/><path fill="#c9deec" d="M76 92h8l2 32H74z"/><circle cx="64" cy="48" r="21" fill="url(#gelo1)"/><circle cx="97" cy="48" r="21" fill="url(#gelo2)"/><circle cx="80" cy="32" r="21" fill="url(#gelo1)"/><path fill="#b8d3e6" fill-opacity=".72" d="M34 54H126Q122 92 80 95 38 92 34 54Z"/><path fill="#fff" fill-opacity=".55" d="M42 60Q48 84 70 90 54 78 50 60Z"/><ellipse cx="80" cy="54" rx="46" ry="6" fill="none" stroke="#fff" stroke-width="2.500"/><path fill="#d98a35" d="M104 4l9 3-10 42-9-3z"/><path stroke="#a85f2c" stroke-width="1.200" d="M106 14l6 2M103 24l7 2M101 34l6 2"/>${foglia(80, 15, -35, .95)}${foglia(79, 15, -150, .8)}<g fill="#ffbe35"><path class="scintilla" d="M28 20l2.500 8 8 2.500-8 2.500-2.500 8-2.500-8-8-2.500 8-2.500z"/><path class="scintilla" style="animation-delay:-1.100s" d="M138 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>`;
+  },
+  arrosto() {
+    const fetta = x => `<g transform="translate(${x} 82) rotate(-12)"><ellipse cx="2" cy="1" rx="12" ry="19" fill="#5a2608"/><ellipse rx="11.500" ry="18.500" fill="#9c5527"/><ellipse rx="9" ry="15.500" fill="#e3a884"/><path fill="none" stroke="#c98463" stroke-width="1.500" d="M-3-9Q3-3-2 4T1 11"/></g>`;
+    return `${piatto(102, 76)}<path fill="#f6c02f" d="M10 96Q10 74 34 72 56 74 58 98 34 106 10 96Z"/><path fill="#ffdc6b" d="M16 88Q18 76 34 75 46 76 50 84 34 80 16 88Z"/><path fill="url(#crosta)" d="M78 98Q66 62 96 56 146 50 148 82 148 100 128 102Z"/><path fill="none" stroke="#6d300b" stroke-width="2.200" stroke-linecap="round" d="M104 57Q98 76 104 100M118 55Q113 76 119 101M132 57Q129 78 133 99"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35" d="M100 63Q118 57 134 63"/>${fetta(84)}${fetta(70)}<path fill="#8d1a22" opacity=".75" d="M52 104Q80 111 118 104 100 112 76 111 58 110 52 104Z"/>${rosmarino(96, 60, -18)}${rosmarino(30, 92, 14)}${vapore(92, 38)}`;
+  },
+  zampone() {
+    const l = (() => { seme = 5; return ripeti(90, () => { const a = caso(0, 6.28), r = Math.sqrt(caso(0, 1)); return `<ellipse cx="${f(80 + Math.cos(a) * r * 60)}" cy="${f(95 + Math.sin(a) * r * 11)}" rx="3.600" ry="2.600" fill="${['#6d4a1e', '#8a6128', '#54381a', '#a37a38'][Math.floor(caso(0, 3.99))]}"/>`; }); })();
+    const fetta = (x, y) => `<g transform="translate(${x} ${y}) rotate(-8)"><ellipse cx="3" cy="2" rx="21" ry="19" fill="#5e1f14"/><ellipse rx="21" ry="19" fill="#b9603c"/><ellipse rx="17.500" ry="15.500" fill="#d9606a"/><g fill="#f8c9c4"><circle cx="-7" cy="-5" r="2.600"/><circle cx="4" cy="-8" r="2"/><circle cx="8" cy="1" r="2.800"/><circle cx="-2" cy="4" r="2.200"/><circle cx="-10" cy="4" r="1.800"/><circle cx="4" cy="10" r="2"/></g></g>`;
+    return `${piatto(100, 76)}<ellipse cx="80" cy="96" rx="62" ry="13" fill="#54381a"/>${l}<path fill="#ffe9a8" d="M108 92Q106 72 126 70 148 72 146 92 128 102 108 92Z"/><path fill="none" stroke="#f0c766" stroke-width="2.500" stroke-linecap="round" d="M114 84Q126 76 140 84M116 91Q128 84 140 90"/>${fetta(92, 74)}${fetta(68, 78)}${fetta(43, 82)}${foglia(100, 96, 18, .8)}${vapore(68, 46)}`;
+  },
+  finale() {
+    return `<ellipse cx="80" cy="112" rx="74" ry="11" fill="#000" opacity=".22"/><ellipse cx="96" cy="106" rx="44" ry="9.500" fill="#fff"/><ellipse cx="96" cy="104.500" rx="28" ry="5" fill="#d5dee6"/><path fill="none" stroke="#fff" stroke-width="7" d="M122 72Q142 68 139 82 136 93 118 92"/><path fill="#fff" d="M66 62H126Q126 102 106 105H86Q66 102 66 62Z"/><path fill="#c4152f" d="M66.500 72H125.500L124 81H68z"/><path fill="#000" opacity=".1" d="M108 62H126Q126 102 106 105H98Q110 98 108 62Z"/><ellipse cx="96" cy="62" rx="30" ry="7.500" fill="#fff"/><ellipse cx="96" cy="63" rx="26" ry="5.500" fill="#3b1a0c"/><path fill="none" stroke="#b9743a" stroke-width="2" d="M78 63Q96 57 114 62"/>${vapore(96, 48)}<circle cx="32" cy="88" r="22" fill="url(#agrume)"/><g fill="#c65a08" opacity=".45">${[[22,82],[30,96],[40,88],[34,78],[24,94],[44,98],[18,90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.200"/>`).join('')}</g><path fill="#2a5a2c" d="M30 66h5v5h-5z"/>${foglia(33, 68, -28, 1.1)}<g transform="translate(58 104)"><ellipse rx="13" ry="10.500" fill="#b9803f"/><path fill="none" stroke="#7a4c1c" stroke-width="1.600" d="M-13 0Q0-5 13 0M-8-6Q-5-2-8 0M1-9Q4-6 1-2M-5 3Q-2 6-5 8M6 2Q4 5 7 7"/></g>`;
+  },
+};
+const cibo = nome => `<svg class="cibo" viewBox="0 0 160 124" aria-hidden="true">${FIGURE[nome]()}</svg>`;
+
+// Ogni figura entra una volta sola, quando ci si arriva scorrendo
+const comparse = new IntersectionObserver(voci => voci.forEach(v => { if (v.isIntersecting) { v.target.classList.add('vista'); comparse.unobserve(v.target); } }), { threshold:.35 });
+
+/* ---------- Neve ---------- */
+const tela = $('neve'), penna = tela.getContext('2d'), ferma = matchMedia('(prefers-reduced-motion:reduce)');
+const fiocchi = Array.from({ length:110 }, (_, i) => ({ x:Math.random(), y:Math.random(), z:.25 + .75 * (i / 110) ** 2, f:Math.random() * 6.3 }));
+let visibile = false, prima = 0, L = 0, A = 0;
+function misura() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  L = tela.clientWidth; A = tela.clientHeight;
+  tela.width = L * d; tela.height = A * d;
+  penna.setTransform(d, 0, 0, d, 0, 0);
+  penna.fillStyle = '#fff';
+}
+function nevica(t) {
+  if (!visibile) return;
+  const dt = Math.min(t - prima, 50) / 1000; prima = t;
+  penna.clearRect(0, 0, L, A);
+  for (const n of fiocchi) {
+    n.y += dt * (.035 + .1 * n.z);
+    n.x += dt * .02 * Math.sin(t / 1400 + n.f);
+    if (n.y > 1.02) { n.y = -.02; n.x = Math.random(); }
+    penna.globalAlpha = .35 + .6 * n.z;
+    penna.beginPath(); penna.arc(n.x * L, n.y * A, .8 + 2.9 * n.z, 0, 6.3); penna.fill();
+  }
+  if (!ferma.matches) requestAnimationFrame(nevica);
+}
+new ResizeObserver(() => { misura(); if (ferma.matches) nevica(prima); }).observe(tela);
+new IntersectionObserver(([e]) => { const era = visibile; visibile = e.isIntersecting; if (visibile && !era) requestAnimationFrame(nevica); }).observe($('apertura'));
+
+/* ---------- Anteprima ---------- */
+function barraProva() {
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === prova.giorno));
+  document.querySelector('[data-ora]').setAttribute('aria-pressed', prova.dopo17);
+}
+if (PROVA) {
+  $('prova').hidden = false;
+  $('prova').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.g) { prova.giorno = +b.dataset.g; mostra(); }
+    else if ('ora' in b.dataset) { prova.dopo17 = !prova.dopo17; aggiorna(); }
+    else if (giorno) apri();
+    barraProva();
+  };
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ prova, bozza:[...new FormData($('modulo'))] }));
+  const avvia = d => {
+    if (d?.prova) Object.assign(prova, d.prova);
+    mostra(); barraProva();
+    d?.bozza?.forEach(([n, v]) => { const i = [...document.getElementsByName(n)].find(x => x.value === v); if (i && !i.disabled) i.checked = true; });
+  };
+  hot?.ready ? hot.ready(avvia) : avvia(hot?.data);
+} else mostra();
+
+addEventListener('hashchange', mostra);
+setInterval(() => { mostra(); if (!document.hidden) aggiorna(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { mostra(); aggiorna(); } });
+}
+</script>
+</body>
+</html>
