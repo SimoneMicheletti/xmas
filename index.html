@@ -106,6 +106,14 @@ ul{list-style:none;margin:0;padding:0}
 #grazie p{font-size:20px}
 #grazie strong{display:block;font-size:26px;line-height:1.25;margin-top:4px}
 .foto{height:auto;padding:30px 0 22px}
+.foto img{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#storia{background:#fff;overscroll-behavior:contain}
+#storia div{width:calc(100% - 24px);margin:12px;aspect-ratio:389/533;background:url(storia.jpg) 7.4% 5.8%/222.1%}
+#storia div:nth-of-type(2){background-position:92.6% 5.8%}
+#storia div:nth-of-type(3){background-position:7.4% 94.4%}
+#storia div:nth-of-type(4){background-position:92.6% 94.4%}
+#storia div:focus{outline:0}
+#storia button{display:block;width:calc(100% - 24px);margin:0 12px calc(16px + env(safe-area-inset-bottom))}
 .foto img{position:relative;display:block;width:76%;height:auto;margin:auto;border:9px solid #fff;border-bottom-width:30px;box-shadow:0 10px 26px #0007;transform:rotate(-3deg);opacity:0}
 .vista img{animation:posa .7s cubic-bezier(.3,1.4,.5,1) forwards}
 @keyframes posa{from{opacity:0;transform:translateY(40px) rotate(9deg) scale(.8)}to{opacity:1;transform:rotate(-3deg)}}
@@ -184,6 +192,13 @@ form .pieno,#fatto .pieno{width:100%;min-height:56px;margin-top:22px}
   <nav id="azioni"><button class="pieno" id="vota">Vota il pranzo</button><button class="vuoto" id="vai">Risultati</button></nav>
 </main>
 
+<dialog id="storia" aria-label="La storia del panettone">
+  <div tabindex="-1" autofocus role="img" aria-label="Le due cuoche con il panettone: «Quest’anno il panettone è da manuale!»"></div>
+  <div role="img" aria-label="Una mescola con foga e schizza l’altra: «Basta mescolare con garbo, ci vuole polso!»"></div>
+  <div role="img" aria-label="L’altra, coperta di farina: «Ma che “polso”, te m’è impanàda come ’na cotoletta!»"></div>
+  <div role="img" aria-label="Ridono insieme: «Dai, almeno è bergamasco doc!»"></div>
+  <button class="pieno">Chiudi</button>
+</dialog>
 <dialog id="scheda" aria-labelledby="titoloVoto">
   <button id="chiudi" type="button">Chiudi</button>
   <form id="modulo">
@@ -512,6 +527,17 @@ const defs = `<defs>${sfera('p1', '#ff8a8a', '#d3152f', '#6d0417')}${sfera('p2',
   <radialGradient id="bagliore"><stop stop-color="#fff0a0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd35a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd35a" stop-opacity="0"/></radialGradient>
   <radialGradient id="alone"><stop stop-color="#fff6dc" stop-opacity=".4"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
   <clipPath id="cl-cupola"><path d="${CUPOLA}"/></clipPath><clipPath id="cl-taglio"><path clip-rule="evenodd" d="M-140-230H140V30H-140ZM0-189C-16-189-28-182-36-170-50-152-60-130-57-108-54-92-49-84-45-76L-39 3V29H60V1L69-78C76-84 85-94 88-112 92-132 78-156 55-172 42-182 26-189 0-189Z"/></clipPath><clipPath id="cl-f1"><path d="${FACCIA1}"/></clipPath><clipPath id="cl-f2"><path d="${FACCIA2}"/></clipPath></defs>`;
+// Sorpresa: doppio tocco sulla foto delle cuoche e si apre il fumetto
+let toccoFoto = -1e4;
+$('grazie').addEventListener('click', e => {
+  if (!e.target.matches('.foto img')) return;
+  new Image().src = 'storia.jpg';
+  const doppio = e.timeStamp - toccoFoto < 450;
+  toccoFoto = doppio ? -1e4 : e.timeStamp;
+  if (doppio) { $('storia').showModal(); $('storia').scrollTop = 0; }
+});
+$('storia').querySelector('button').onclick = () => $('storia').close();
+
 // Sorpresa: doppio tocco sulla casetta e qualcuno risponde
 const fumetto = `<g id="fumetto"><path fill="#fff" stroke="#3b1d1a" stroke-width="3" stroke-linejoin="round" d="M262 300H434Q452 300 452 318V360Q452 378 434 378H424L412 402 400 378H262Q244 378 244 360V318Q244 300 262 300Z"/><text x="348" y="333" text-anchor="middle">Siete solo<tspan x="348" dy="30">una costola!</tspan></text></g><rect id="casetta" x="344" y="392" width="112" height="92" fill="#000" fill-opacity="0"/>`;
 $('scena').innerHTML = svg(defs + paesaggio() + albero()) + svg(luci()) + svg(primoPiano() + fumetto);
