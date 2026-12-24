@@ -298,7 +298,7 @@ function mostra() {
   $('portate').innerHTML = gronda + p.menu.map(([t, fig, piatti], i) => piatti
     ? `<section>${filo()}<div class="figura">${ramoAbete(i)}${ramoAbete(i + 1)}${cibo(fig)}</div><h2>${t}</h2><ul>${piatti.map(x => { const [a, b] = x.split('|'); return `<li>${a}${b ? `<small>${b}</small>` : ''}</li>`; }).join('')}</ul></section>`
     : `<section class="pausa">${colmo}<div class="dentro"><div class="figura">${cibo('sorbetto')}</div><h2>${t}</h2></div>${gronda}</section>`).join('');
-  $('grazie').innerHTML = `${filo()}<div class="figura foto">${ramoAbete(1)}${ramoAbete(2)}<img src="cuoche.jpg" width="900" height="675" alt="Annamaria e Simonetta in cucina con cappello da cuoca e panettone"></div><h2>Special thanks</h2><p>ad <strong>Annamaria e Simonetta Cerea</strong></p>`;
+  $('grazie').innerHTML = `${filo()}<div class="figura foto">${ramoAbete(1)}${ramoAbete(2)}<img src="${giorno === 26 ? 'cuoche-26.jpg' : 'cuoche.jpg'}" width="900" height="675" alt="Annamaria e Simonetta in cucina con cappello da cuoca${giorno === 26 ? ', mentre impastano' : ' e panettone'}"></div><h2>Special thanks</h2><p>ad <strong>Annamaria e Simonetta Cerea</strong></p>`;
   document.querySelectorAll('.figura').forEach(x => comparse.observe(x));
   stato = null;
   segnaVotato();
